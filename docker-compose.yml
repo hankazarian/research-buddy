@@ -1,0 +1,44 @@
+services:
+  research-buddy:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: research-buddy
+    
+    # Mount for persistent sessions and cache
+    volumes:
+      - ./research:/app/research
+    
+    environment:
+      - BRAVE_API_KEY=${BRAVE_API_KEY}
+      - OLLAMA_HOST=http://host.docker.internal:11434
+      - RESEARCH_HOME=/app/research
+      - PLAYWRIGHT_ENABLED=true
+    
+    # Allow access to host network for Ollama
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    
+    # Interactive mode for CLI
+    stdin_open: true
+    tty: true
+
+  # Optional: Run Ollama in a container too
+  ollama:
+    image: ollama/ollama:latest
+    container_name: ollama
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama_data:/root/.ollama
+    # GPU support (uncomment if available)
+    # deploy:
+    #   resources:
+    #     reservations:
+    #       devices:
+    #         - driver: nvidia
+    #           count: 1
+    #           capabilities: [gpu]
+
+volumes:
+  ollama_data:

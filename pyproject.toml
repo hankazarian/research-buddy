@@ -1,0 +1,48 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "research-buddy"
+version = "0.1.0"
+description = "Local-first CLI for automated deep-dive research with grounded citations"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+authors = [{ name = "Research Buddy" }]
+keywords = ["research", "cli", "rag", "search", "citations"]
+
+dependencies = [
+    "typer[all]>=0.21.0",
+    "httpx>=0.28.0",
+    "sqlite-vec>=0.1.6",
+    "trafilatura>=2.0.0",
+    "playwright>=1.57.0",
+    "html2text>=2024.2.26",
+    "rich>=13.9.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.3.0",
+    "pytest-asyncio>=0.24.0",
+    "pytest-cov>=6.0.0",
+    "ruff>=0.8.0",
+]
+
+[project.scripts]
+research = "research_buddy.cli:app"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/research_buddy"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
